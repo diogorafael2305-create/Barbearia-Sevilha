@@ -268,6 +268,7 @@ export default defineConfig({
     // allowedHosts stays Vite's default (this box's addresses and localhost): the
     // proxy and the checks ask 127.0.0.1, and a public name that resolves here gets
     // no answer (delivery ledger P106, docs/claude-md/rooms.md).
+    allowedHosts: ['sb-4eiitq24icpr.vercel.run'],
     hmr: false,
     // Everything that loads a preview is same-origin with its vite (the editor
     // through the proxy, the checks directly). Vite's default answers every
