@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  overscroll-behavior: none;
+}
+
+:root {
+  --color-bg: 16 14 12;          /* warm near-black — barbershop leather */
+  --color-primary: 212 163 74;   /* barber gold */
+  --color-secondary: 235 229 216; /* warm cream */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; }
+
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.03em;
+  line-height: 1.35; /* room for cedillas/accents (ç, ã) so words like "Serviços" don't clip */
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* dark-theme date/time inputs */
+input[type="date"], input[type="time"] {
+  color-scheme: dark;
+}
+
+/* subtle barber-pole texture for hero surfaces */
+.barber-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(var(--color-primary) / 0.14) 0px,
+    rgb(var(--color-primary) / 0.14) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* end on transform:none so finished elements never trap fixed overlays */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* While any sheet / pop-up is open, hide the bottom tab bar so it never
+   covers the sheet's buttons. */
+body:has(.app-modal) .tab-bar { display: none; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 0.35s ease both; }
+
+@keyframes ken-burns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.ken-burns { animation: ken-burns 9s ease-out both; }
+.rise-in { animation: rise-in 0.4s ease both; }
